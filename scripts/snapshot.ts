@@ -37,6 +37,7 @@ type SnapshotDeployment = {
   variant?: string;
   input_price_micro_eur_per_mtok: number;
   output_price_micro_eur_per_mtok?: number;
+  cache_read_price_micro_eur_per_mtok?: number;
   status: string;
 };
 
@@ -86,6 +87,9 @@ export function projectSnapshot(snapshot: CatalogSnapshot): KonduitModel[] {
         unit: "micro_eur_per_million_tokens",
         input: deployment.input_price_micro_eur_per_mtok,
         output: deployment.output_price_micro_eur_per_mtok ?? null,
+        ...(deployment.cache_read_price_micro_eur_per_mtok === undefined
+          ? {}
+          : { cache_read: deployment.cache_read_price_micro_eur_per_mtok }),
       },
       deployment: { status: deployment.status },
     });

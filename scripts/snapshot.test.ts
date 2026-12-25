@@ -75,6 +75,16 @@ describe("projectSnapshot", () => {
     expect(projectSnapshot(embedding)[0]?.pricing.output).toBeNull();
   });
 
+  it("carries the cache price of a deployment that states one", () => {
+    const base = snapshot();
+    const [model] = projectSnapshot({
+      ...base,
+      deployments: base.deployments.map((d) => ({ ...d, cache_read_price_micro_eur_per_mtok: 15000 })),
+    });
+    expect(model.pricing.cache_read).toBe(15000);
+    expect(projectSnapshot(base)[0]?.pricing).not.toHaveProperty("cache_read");
+  });
+
   it("carries no capabilities.vision for a snapshot older than the field", () => {
     const [model] = projectSnapshot(snapshot());
     expect(model.capabilities).not.toHaveProperty("vision");

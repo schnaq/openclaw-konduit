@@ -17,7 +17,7 @@ export type KonduitModel = {
   // `false` — text-only — which is also what a konduit older than the field
   // sends, so this stays backwards compatible on both ends.
   capabilities: { streaming: boolean; tools: boolean; json_mode: boolean; vision?: boolean };
-  pricing: { currency: string; unit: string; input: number; output: number | null };
+  pricing: { currency: string; unit: string; input: number; output: number | null; cache_read?: number };
   deployment: { status: string };
 };
 
@@ -100,6 +100,8 @@ export function mapModel(model: KonduitModel): ManifestModel {
   }
   const input = model.pricing.input / MICRO_PER_UNIT;
   const output = (model.pricing.output ?? model.pricing.input) / MICRO_PER_UNIT;
+  // A deployment without a cache price has its cached tokens billed as input.
+  const cacheRead = (model.pricing.cache_read ?? model.pricing.input) / MICRO_PER_UNIT;
   return {
     id: model.id,
     name: model.display_name,
@@ -110,7 +112,7 @@ export function mapModel(model: KonduitModel): ManifestModel {
     input: model.capabilities.vision === true ? ["text", "image"] : ["text"],
     contextWindow: model.context_window,
     maxTokens: model.max_output_tokens ?? FALLBACK_MAX_TOKENS,
-    cost: { input, output, cacheRead: 0, cacheWrite: 0 },
+    cost: { input, output, cacheRead, cacheWrite: 0 },
     compat: {
       supportsUsageInStreaming: model.capabilities.streaming,
       // Newer OpenClaw releases (seen on 2026.12.20) send reasoning_effort
