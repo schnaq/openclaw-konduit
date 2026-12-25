@@ -64,8 +64,9 @@ open.
 
 ## Models and prices
 
-`openclaw.plugin.json` lists every chat deployment konduit still serves, with
-context window, output cap and price, generated from `GET /v1/models`:
+`openclaw.plugin.json` lists konduit's chat deployments with context window,
+output cap and price. This rewrites the list from `GET /v1/models`, with every
+one the key may call:
 
 ```sh
 KONDUIT_API_KEY=kdt-… npm run catalog
