@@ -97,20 +97,25 @@ them, it does not switch them off, and a model you already have in your config
 should not vanish from the list because of a label. Only `retired` deployments
 are left out. The default model is never a deprecated one.
 
-CI checks the committed list against the live catalog, but the committed list
-is only the offline seed. When OpenClaw refreshes its model list, the plugin
-reads konduit's catalog with the same projection the generator uses, and what
-konduit answers wins — for every model, not just new ones: name, `input`,
-context window, output cap, reasoning and price. A deployment konduit adds
-appears before the next release and can be selected right away; a model
-konduit starts serving images for shows `text+image` after the next refresh.
-Deployments that do not serve chat — the embedding ones — stay out of the
-model list rather than being offered as something to talk to.
+CI checks the committed list against the live catalog, but the list itself only
+moves with a release. When OpenClaw refreshes its model list, the plugin reads
+konduit's catalog with the same projection the generator uses. A deployment
+konduit adds appears before the next release, can be selected right away and
+carries konduit's live numbers; one konduit retires leaves the list.
+Deployments that do not serve chat — the embedding ones — stay out of it
+rather than being offered as something to talk to.
 
-The manifest declares the catalog `"runtime"` for that reason. OpenClaw lays
-the manifest rows of a `"refreshable"` or `"static"` provider over whatever
-discovery returns for the same id, so under 0.3.0 a refresh could add models
-but never correct one the release already listed.
+For a model this release already lists, a refresh does not change what OpenClaw
+works with: it sends requests with the output cap of the release and computes
+the session cost from the release's price, whatever konduit says today. The
+refreshed list shows konduit's values on OpenClaw 2026.9.4 and the release's on
+2026.12.20. A changed price, context window or output cap reaches you with the
+next plugin release.
+
+The manifest declares the catalog `"runtime"` for the list's sake. OpenClaw
+2026.9.4 lays the manifest rows of a `"refreshable"` or `"static"` provider over
+whatever discovery returns for the same id, so under 0.3.0 a refresh could add
+models but never correct one the release already listed.
 
 Each model's `input` is `["text", "image"]` when konduit's catalog says
 `capabilities.vision: true`, and `["text"]` otherwise — including while
