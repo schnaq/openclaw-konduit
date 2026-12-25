@@ -34,6 +34,21 @@ describe("the manifest", () => {
 });
 
 describe("the manifest's models", () => {
+  // Retired in konduit catalogue v38 and v48, but still served according to the
+  // snapshot of v35 that `npm run catalog -- --snapshot` reads. OpenClaw offers
+  // what the manifest lists, and a request to one of these is a 404. An id
+  // konduit serves again comes off this list.
+  it("leave out the deployments konduit has retired since the snapshot", () => {
+    const listed = manifest.modelCatalog.providers.konduit.models.map((model) => model.id);
+    const retired = [
+      "hetzner/qwen3.6-35b-a3b:fp8",
+      "hetzner/qwen3.8-27b",
+      "stackit/gemma-3-27b-it",
+      "stackit/qwen3.6-27b",
+    ];
+    expect(listed.filter((id) => retired.includes(id))).toEqual([]);
+  });
+
   // The rows are generated, and OpenClaw routes a listed model by its row, so a
   // change in mapModel reaches a user only once the list is regenerated.
   it("carry the reasoning_effort switch mapModel writes", () => {

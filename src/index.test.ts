@@ -114,6 +114,17 @@ vi.mock("openclaw/plugin-sdk/provider-auth-runtime", () => ({
   resolveApiKeyForProvider: async () => (storedApiKey.value ? { apiKey: storedApiKey.value } : undefined),
 }));
 
+// No deployment this release lists has a variant, so the hint for a forgotten
+// one needs an id from konduit's live catalog to be tested on.
+vi.mock("./catalog.js", async (importOriginal) => {
+  const actual = await importOriginal<typeof import("./catalog.js")>();
+  return {
+    ...actual,
+    suggestKonduitModelId: (modelId: string) =>
+      actual.suggestKonduitModelId(modelId, [...actual.listKonduitModelIds(), "hetzner/qwen4-35b-a3b:fp8"]),
+  };
+});
+
 describe("resolving a deployment this release does not list", () => {
   const liveBody = {
     object: "list",
@@ -183,10 +194,10 @@ describe("what OpenClaw says when konduit cannot answer", () => {
   it("names the variant a user forgot, because that is the id konduit actually serves", () => {
     const hint = registered().buildUnknownModelHint!({
       provider: "konduit",
-      modelId: "hetzner/qwen3.6-35b-a3b",
+      modelId: "hetzner/qwen4-35b-a3b",
       env: {},
     } as never);
-    expect(hint).toContain("hetzner/qwen3.6-35b-a3b:fp8");
+    expect(hint).toContain("hetzner/qwen4-35b-a3b:fp8");
   });
 
   it("sends a user with an unknown model to the list konduit serves", () => {

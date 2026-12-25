@@ -85,10 +85,12 @@ Without a key, `npm run catalog -- --snapshot <path>` reads konduit's own
 catalogdata snapshot instead (a checkout of the konduit repository,
 `services/control-api/internal/catalogdata/snapshots/*.json`) and writes the
 same manifest shape from it — whatever that checkout's snapshot says, which
-may be ahead of what is deployed (an unreleased snapshot) or behind it (a
-stale checkout); it is not a substitute for `catalog:check` against the live
-API. It also cannot see a `capabilities.vision` the snapshot has no field for
-yet even if the live API already does (see "input" below).
+is behind what konduit serves. Since 2026-10-16 konduit's catalog is edited in
+its database, and the snapshot stays at v35: it still lists deployments retired
+since, and misses new ones and new prices. The committed list was written from
+a copy of v35 in which the four deployments retired since are marked `retired`;
+regenerate it with a key when there is one. `catalog:check` against the live
+API is what tells whether the list is right.
 
 That includes deployments konduit marks `deprecated`: the status discourages
 them, it does not switch them off, and a model you already have in your config
@@ -164,10 +166,6 @@ has no currency field. konduit prices in euros; the euro figures are stored
 in those fields, so OpenClaw's local *session cost* shows a dollar sign over
 euro-denominated numbers. The balance on the card is not affected: it comes
 from konduit and is formatted as EUR.
-
-The two Hetzner deployments are listed at zero. That is a recorded price, not
-a missing one: Hetzner's Inference API is free of charge while it stays
-experimental.
 
 ## The contract
 

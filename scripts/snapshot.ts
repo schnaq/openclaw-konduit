@@ -6,9 +6,10 @@
 // This exists for a maintainer who wants to refresh openclaw.plugin.json
 // without a models:read key at hand: `npm run catalog` needs one because the
 // live endpoint is authenticated (it carries prices), but konduit's own repo
-// checkout has the same numbers in its snapshot, unauthenticated, one clone
-// away. `scripts/catalog.ts --snapshot <path>` reads it through this module
-// instead of fetching.
+// checkout has a snapshot, unauthenticated, one clone away. It stays at
+// catalogue v35, so its numbers are older than the live ones.
+// `scripts/catalog.ts --snapshot <path>` reads it through this module instead
+// of fetching.
 //
 // `supports_vision` is projected to `capabilities.vision` exactly as konduit's
 // API serves it. A snapshot older than the field has none, which projects as
