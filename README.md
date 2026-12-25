@@ -115,6 +115,11 @@ Each model's `input` is `["text", "image"]` when konduit's catalog says
 konduit has not shipped that field yet, which is also how an older konduit
 reads today. Nothing here guesses.
 
+OpenClaw's thinking level (`--thinking`, `/think`) has no effect on konduit's
+models: the plugin sends no `reasoning_effort`, and a model that reasons does so
+at its own default. konduit forwards the field untouched, not every model
+accepts the values OpenClaw sends, and one that does not refuses the request.
+
 ### After `plugins update`, and after any Gateway restart
 
 Refresh the list once:

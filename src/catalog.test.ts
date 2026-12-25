@@ -33,6 +33,15 @@ describe("the manifest", () => {
   });
 });
 
+describe("the manifest's models", () => {
+  // The rows are generated, and OpenClaw routes a listed model by its row, so a
+  // change in mapModel reaches a user only once the list is regenerated.
+  it("carry the reasoning_effort switch mapModel writes", () => {
+    const { models } = manifest.modelCatalog.providers.konduit;
+    expect(models.filter((model) => model.compat.supportsReasoningEffort !== false).map((model) => model.id)).toEqual([]);
+  });
+});
+
 describe("buildKonduitProvider", () => {
   it("serves the manifest's models over konduit's OpenAI-compatible base URL", () => {
     const provider = buildKonduitProvider();

@@ -45,6 +45,11 @@ describe("mapModel", () => {
     expect(mapModel(item({ reasoning: false })).reasoning).toBe(false);
   });
 
+  it("switches OpenClaw's reasoning_effort off, for a model that reasons too", () => {
+    expect(mapModel(item({ reasoning: true })).compat.supportsReasoningEffort).toBe(false);
+    expect(mapModel(item({ reasoning: false })).compat.supportsReasoningEffort).toBe(false);
+  });
+
   it("falls back to a fixed output cap when konduit reports none", () => {
     expect(mapModel(item({ max_output_tokens: null })).maxTokens).toBe(4096);
   });

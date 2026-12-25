@@ -33,7 +33,12 @@ export type ManifestModel = {
   // konduit prices in EUR per million; the numbers go in as they are and the
   // README says what the dollar sign in OpenClaw's session cost really is.
   cost: { input: number; output: number; cacheRead: number; cacheWrite: number };
-  compat: { supportsUsageInStreaming: boolean; supportsTools: boolean; maxTokensField: "max_tokens" };
+  compat: {
+    supportsUsageInStreaming: boolean;
+    supportsReasoningEffort: false;
+    supportsTools: boolean;
+    maxTokensField: "max_tokens";
+  };
 };
 
 // konduit's own deployment id grammar: a provider slug, a slash, the model
@@ -108,6 +113,13 @@ export function mapModel(model: KonduitModel): ManifestModel {
     cost: { input, output, cacheRead: 0, cacheWrite: 0 },
     compat: {
       supportsUsageInStreaming: model.capabilities.streaming,
+      // Newer OpenClaw releases (seen on 2026.12.20) send reasoning_effort
+      // "medium" to every model that reasons unless this is false. konduit
+      // forwards the field untouched and not every upstream accepts it: Mistral
+      // Small 4 takes only "none" and "high" and refuses the request. konduit's
+      // catalog does not say which values a deployment takes, so none is sent
+      // and models reason at their own default, as in konduit's pi plugin.
+      supportsReasoningEffort: false,
       supportsTools: model.capabilities.tools,
       maxTokensField: "max_tokens",
     },
