@@ -64,8 +64,9 @@ open.
 
 ## Models and prices
 
-`openclaw.plugin.json` lists every chat deployment konduit still serves, with
-context window, output cap and price, generated from `GET /v1/models`:
+`openclaw.plugin.json` lists konduit's chat deployments with context window,
+output cap and price. This rewrites the list from `GET /v1/models`, with every
+one the key may call:
 
 ```sh
 KONDUIT_API_KEY=kdt-… npm run catalog
@@ -85,35 +86,47 @@ Without a key, `npm run catalog -- --snapshot <path>` reads konduit's own
 catalogdata snapshot instead (a checkout of the konduit repository,
 `services/control-api/internal/catalogdata/snapshots/*.json`) and writes the
 same manifest shape from it — whatever that checkout's snapshot says, which
-may be ahead of what is deployed (an unreleased snapshot) or behind it (a
-stale checkout); it is not a substitute for `catalog:check` against the live
-API. It also cannot see a `capabilities.vision` the snapshot has no field for
-yet even if the live API already does (see "input" below).
+is behind what konduit serves. Since 2026-10-16 konduit's catalog is edited in
+its database, and the snapshot stays at v35: it still lists deployments retired
+since, and misses new ones and new prices. The committed list was written from
+a copy of v35 in which the four deployments retired since are marked `retired`;
+regenerate it with a key when there is one. `catalog:check` against the live
+API is what tells whether the list is right.
 
 That includes deployments konduit marks `deprecated`: the status discourages
 them, it does not switch them off, and a model you already have in your config
 should not vanish from the list because of a label. Only `retired` deployments
 are left out. The default model is never a deprecated one.
 
-CI checks the committed list against the live catalog, but the committed list
-is only the offline seed. When OpenClaw refreshes its model list, the plugin
-reads konduit's catalog with the same projection the generator uses, and what
-konduit answers wins — for every model, not just new ones: name, `input`,
-context window, output cap, reasoning and price. A deployment konduit adds
-appears before the next release and can be selected right away; a model
-konduit starts serving images for shows `text+image` after the next refresh.
-Deployments that do not serve chat — the embedding ones — stay out of the
-model list rather than being offered as something to talk to.
+CI checks the committed list against the live catalog, but the list itself only
+moves with a release. When OpenClaw refreshes its model list, the plugin reads
+konduit's catalog with the same projection the generator uses. A deployment
+konduit adds appears before the next release, can be selected right away and
+carries konduit's live numbers; one konduit retires leaves the list.
+Deployments that do not serve chat — the embedding ones — stay out of it
+rather than being offered as something to talk to.
 
-The manifest declares the catalog `"runtime"` for that reason. OpenClaw lays
-the manifest rows of a `"refreshable"` or `"static"` provider over whatever
-discovery returns for the same id, so under 0.3.0 a refresh could add models
-but never correct one the release already listed.
+For a model this release already lists, a refresh does not change what OpenClaw
+works with: it sends requests with the output cap of the release and computes
+the session cost from the release's price, whatever konduit says today. The
+refreshed list shows konduit's values on OpenClaw 2026.9.4 and the release's on
+2026.12.20. A changed price, context window or output cap reaches you with the
+next plugin release.
+
+The manifest declares the catalog `"runtime"` for the list's sake. OpenClaw
+2026.9.4 lays the manifest rows of a `"refreshable"` or `"static"` provider over
+whatever discovery returns for the same id, so under 0.3.0 a refresh could add
+models but never correct one the release already listed.
 
 Each model's `input` is `["text", "image"]` when konduit's catalog says
 `capabilities.vision: true`, and `["text"]` otherwise — including while
 konduit has not shipped that field yet, which is also how an older konduit
 reads today. Nothing here guesses.
+
+OpenClaw's thinking level (`--thinking`, `/think`) has no effect on konduit's
+models: the plugin sends no `reasoning_effort`, and a model that reasons does so
+at its own default. konduit forwards the field untouched, not every model
+accepts the values OpenClaw sends, and one that does not refuses the request.
 
 ### After `plugins update`, and after any Gateway restart
 
@@ -159,10 +172,6 @@ has no currency field. konduit prices in euros; the euro figures are stored
 in those fields, so OpenClaw's local *session cost* shows a dollar sign over
 euro-denominated numbers. The balance on the card is not affected: it comes
 from konduit and is formatted as EUR.
-
-The two Hetzner deployments are listed at zero. That is a recorded price, not
-a missing one: Hetzner's Inference API is free of charge while it stays
-experimental.
 
 ## The contract
 

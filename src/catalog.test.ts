@@ -33,6 +33,35 @@ describe("the manifest", () => {
   });
 });
 
+describe("the manifest's models", () => {
+  // Retired in konduit catalogue v38 and v48, but still served according to the
+  // snapshot of v35 that `npm run catalog -- --snapshot` reads. OpenClaw offers
+  // what the manifest lists, and a request to one of these is a 404. An id
+  // konduit serves again comes off this list.
+  it("leave out the deployments konduit has retired since the snapshot", () => {
+    const listed = manifest.modelCatalog.providers.konduit.models.map((model) => model.id);
+    const retired = [
+      "hetzner/qwen3.6-35b-a3b:fp8",
+      "hetzner/qwen3.8-27b",
+      "stackit/gemma-3-27b-it",
+      "stackit/qwen3.6-27b",
+    ];
+    expect(listed.filter((id) => retired.includes(id))).toEqual([]);
+  });
+
+  // The rows are generated, and OpenClaw routes a listed model by its row, so a
+  // change in mapModel reaches a user only once the list is regenerated.
+  it("carry the reasoning_effort switch mapModel writes", () => {
+    const { models } = manifest.modelCatalog.providers.konduit;
+    expect(models.filter((model) => model.compat.supportsReasoningEffort !== false).map((model) => model.id)).toEqual([]);
+  });
+
+  it("price a cached prompt token, so a session's cost does not leave the cached part out", () => {
+    const { models } = manifest.modelCatalog.providers.konduit;
+    expect(models.filter((model) => model.cost.cacheRead === 0 && model.cost.input > 0).map((model) => model.id)).toEqual([]);
+  });
+});
+
 describe("buildKonduitProvider", () => {
   it("serves the manifest's models over konduit's OpenAI-compatible base URL", () => {
     const provider = buildKonduitProvider();
@@ -103,7 +132,7 @@ describe("projectKonduitLiveModels", () => {
       name: "Brand New 11B",
       contextWindow: 64000,
       maxTokens: 8192,
-      cost: { input: 0.2, output: 0.4, cacheRead: 0, cacheWrite: 0 },
+      cost: { input: 0.2, output: 0.4, cacheRead: 0.2, cacheWrite: 0 },
       compat: { supportsUsageInStreaming: true, supportsTools: true, maxTokensField: "max_tokens" },
     });
   });
@@ -196,7 +225,7 @@ describe("konduitLiveModelDiscovery", () => {
       contextWindow: 999_999,
       maxTokens: 12_345,
       reasoning: !listed.reasoning,
-      cost: { input: 1, output: 3, cacheRead: 0, cacheWrite: 0 },
+      cost: { input: 1, output: 3, cacheRead: 1, cacheWrite: 0 },
     });
   });
 

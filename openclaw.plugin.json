@@ -2,7 +2,7 @@
   "id": "konduit",
   "name": "konduit",
   "description": "European AI inference through konduit, with live balance and rate limits.",
-  "version": "0.3.4",
+  "version": "0.3.5",
   "categories": [
     "models"
   ],
@@ -26,50 +26,6 @@
         "defaultModel": "scaleway/gpt-oss-120b",
         "models": [
           {
-            "id": "hetzner/qwen3.6-35b-a3b:fp8",
-            "name": "Qwen3.6 35B A3B",
-            "reasoning": true,
-            "input": [
-              "text",
-              "image"
-            ],
-            "contextWindow": 262144,
-            "maxTokens": 4096,
-            "cost": {
-              "input": 0,
-              "output": 0,
-              "cacheRead": 0,
-              "cacheWrite": 0
-            },
-            "compat": {
-              "supportsUsageInStreaming": true,
-              "supportsTools": true,
-              "maxTokensField": "max_tokens"
-            }
-          },
-          {
-            "id": "hetzner/qwen3.8-27b",
-            "name": "Qwen3.8 27B",
-            "reasoning": true,
-            "input": [
-              "text",
-              "image"
-            ],
-            "contextWindow": 262144,
-            "maxTokens": 4096,
-            "cost": {
-              "input": 0,
-              "output": 0,
-              "cacheRead": 0,
-              "cacheWrite": 0
-            },
-            "compat": {
-              "supportsUsageInStreaming": true,
-              "supportsTools": true,
-              "maxTokensField": "max_tokens"
-            }
-          },
-          {
             "id": "mistral/codestral-2508",
             "name": "Codestral",
             "reasoning": false,
@@ -81,11 +37,12 @@
             "cost": {
               "input": 0.26,
               "output": 0.79,
-              "cacheRead": 0,
+              "cacheRead": 0.26,
               "cacheWrite": 0
             },
             "compat": {
               "supportsUsageInStreaming": true,
+              "supportsReasoningEffort": false,
               "supportsTools": true,
               "maxTokensField": "max_tokens"
             }
@@ -103,11 +60,12 @@
             "cost": {
               "input": 0.12,
               "output": 0.5,
-              "cacheRead": 0,
+              "cacheRead": 0.12,
               "cacheWrite": 0
             },
             "compat": {
               "supportsUsageInStreaming": true,
+              "supportsReasoningEffort": false,
               "supportsTools": true,
               "maxTokensField": "max_tokens"
             }
@@ -124,11 +82,12 @@
             "cost": {
               "input": 0.4,
               "output": 0.8,
-              "cacheRead": 0,
+              "cacheRead": 0.4,
               "cacheWrite": 0
             },
             "compat": {
               "supportsUsageInStreaming": true,
+              "supportsReasoningEffort": false,
               "supportsTools": true,
               "maxTokensField": "max_tokens"
             }
@@ -146,11 +105,12 @@
             "cost": {
               "input": 0.6,
               "output": 1.8,
-              "cacheRead": 0,
+              "cacheRead": 0.6,
               "cacheWrite": 0
             },
             "compat": {
               "supportsUsageInStreaming": true,
+              "supportsReasoningEffort": false,
               "supportsTools": true,
               "maxTokensField": "max_tokens"
             }
@@ -168,11 +128,12 @@
             "cost": {
               "input": 0.25,
               "output": 0.5,
-              "cacheRead": 0,
+              "cacheRead": 0.25,
               "cacheWrite": 0
             },
             "compat": {
               "supportsUsageInStreaming": true,
+              "supportsReasoningEffort": false,
               "supportsTools": true,
               "maxTokensField": "max_tokens"
             }
@@ -189,11 +150,12 @@
             "cost": {
               "input": 1.8,
               "output": 5.5,
-              "cacheRead": 0,
+              "cacheRead": 1.8,
               "cacheWrite": 0
             },
             "compat": {
               "supportsUsageInStreaming": true,
+              "supportsReasoningEffort": false,
               "supportsTools": true,
               "maxTokensField": "max_tokens"
             }
@@ -210,11 +172,12 @@
             "cost": {
               "input": 0.15,
               "output": 0.6,
-              "cacheRead": 0,
+              "cacheRead": 0.15,
               "cacheWrite": 0
             },
             "compat": {
               "supportsUsageInStreaming": true,
+              "supportsReasoningEffort": false,
               "supportsTools": true,
               "maxTokensField": "max_tokens"
             }
@@ -231,11 +194,12 @@
             "cost": {
               "input": 0.9,
               "output": 0.9,
-              "cacheRead": 0,
+              "cacheRead": 0.9,
               "cacheWrite": 0
             },
             "compat": {
               "supportsUsageInStreaming": true,
+              "supportsReasoningEffort": false,
               "supportsTools": true,
               "maxTokensField": "max_tokens"
             }
@@ -253,11 +217,12 @@
             "cost": {
               "input": 1.5,
               "output": 7.5,
-              "cacheRead": 0,
+              "cacheRead": 1.5,
               "cacheWrite": 0
             },
             "compat": {
               "supportsUsageInStreaming": true,
+              "supportsReasoningEffort": false,
               "supportsTools": true,
               "maxTokensField": "max_tokens"
             }
@@ -275,11 +240,12 @@
             "cost": {
               "input": 0.15,
               "output": 0.35,
-              "cacheRead": 0,
+              "cacheRead": 0.15,
               "cacheWrite": 0
             },
             "compat": {
               "supportsUsageInStreaming": true,
+              "supportsReasoningEffort": false,
               "supportsTools": true,
               "maxTokensField": "max_tokens"
             }
@@ -297,11 +263,12 @@
             "cost": {
               "input": 0.2,
               "output": 0.2,
-              "cacheRead": 0,
+              "cacheRead": 0.2,
               "cacheWrite": 0
             },
             "compat": {
               "supportsUsageInStreaming": true,
+              "supportsReasoningEffort": false,
               "supportsTools": true,
               "maxTokensField": "max_tokens"
             }
@@ -318,11 +285,12 @@
             "cost": {
               "input": 0.75,
               "output": 2.25,
-              "cacheRead": 0,
+              "cacheRead": 0.75,
               "cacheWrite": 0
             },
             "compat": {
               "supportsUsageInStreaming": true,
+              "supportsReasoningEffort": false,
               "supportsTools": true,
               "maxTokensField": "max_tokens"
             }
@@ -339,11 +307,12 @@
             "cost": {
               "input": 0.2,
               "output": 0.8,
-              "cacheRead": 0,
+              "cacheRead": 0.2,
               "cacheWrite": 0
             },
             "compat": {
               "supportsUsageInStreaming": true,
+              "supportsReasoningEffort": false,
               "supportsTools": true,
               "maxTokensField": "max_tokens"
             }
@@ -361,11 +330,12 @@
             "cost": {
               "input": 0.6,
               "output": 3.6,
-              "cacheRead": 0,
+              "cacheRead": 0.6,
               "cacheWrite": 0
             },
             "compat": {
               "supportsUsageInStreaming": true,
+              "supportsReasoningEffort": false,
               "supportsTools": true,
               "maxTokensField": "max_tokens"
             }
@@ -383,11 +353,12 @@
             "cost": {
               "input": 0.25,
               "output": 1.5,
-              "cacheRead": 0,
+              "cacheRead": 0.25,
               "cacheWrite": 0
             },
             "compat": {
               "supportsUsageInStreaming": true,
+              "supportsReasoningEffort": false,
               "supportsTools": true,
               "maxTokensField": "max_tokens"
             }
@@ -405,34 +376,13 @@
             "cost": {
               "input": 0.6,
               "output": 3.3,
-              "cacheRead": 0,
+              "cacheRead": 0.6,
               "cacheWrite": 0
             },
             "compat": {
               "supportsUsageInStreaming": true,
+              "supportsReasoningEffort": false,
               "supportsTools": true,
-              "maxTokensField": "max_tokens"
-            }
-          },
-          {
-            "id": "stackit/gemma-3-27b-it",
-            "name": "Gemma 3 27B IT",
-            "reasoning": false,
-            "input": [
-              "text",
-              "image"
-            ],
-            "contextWindow": 131072,
-            "maxTokens": 4096,
-            "cost": {
-              "input": 0.45,
-              "output": 0.65,
-              "cacheRead": 0,
-              "cacheWrite": 0
-            },
-            "compat": {
-              "supportsUsageInStreaming": true,
-              "supportsTools": false,
               "maxTokensField": "max_tokens"
             }
           },
@@ -449,11 +399,12 @@
             "cost": {
               "input": 0.45,
               "output": 0.65,
-              "cacheRead": 0,
+              "cacheRead": 0.45,
               "cacheWrite": 0
             },
             "compat": {
               "supportsUsageInStreaming": true,
+              "supportsReasoningEffort": false,
               "supportsTools": true,
               "maxTokensField": "max_tokens"
             }
@@ -470,11 +421,12 @@
             "cost": {
               "input": 0.45,
               "output": 0.65,
-              "cacheRead": 0,
+              "cacheRead": 0.45,
               "cacheWrite": 0
             },
             "compat": {
               "supportsUsageInStreaming": true,
+              "supportsReasoningEffort": false,
               "supportsTools": true,
               "maxTokensField": "max_tokens"
             }
@@ -491,11 +443,12 @@
             "cost": {
               "input": 0.15,
               "output": 0.25,
-              "cacheRead": 0,
+              "cacheRead": 0.15,
               "cacheWrite": 0
             },
             "compat": {
               "supportsUsageInStreaming": true,
+              "supportsReasoningEffort": false,
               "supportsTools": true,
               "maxTokensField": "max_tokens"
             }
@@ -512,11 +465,12 @@
             "cost": {
               "input": 0.45,
               "output": 0.65,
-              "cacheRead": 0,
+              "cacheRead": 0.45,
               "cacheWrite": 0
             },
             "compat": {
               "supportsUsageInStreaming": true,
+              "supportsReasoningEffort": false,
               "supportsTools": true,
               "maxTokensField": "max_tokens"
             }
@@ -534,33 +488,12 @@
             "cost": {
               "input": 1.5,
               "output": 1.75,
-              "cacheRead": 0,
+              "cacheRead": 1.5,
               "cacheWrite": 0
             },
             "compat": {
               "supportsUsageInStreaming": true,
-              "supportsTools": true,
-              "maxTokensField": "max_tokens"
-            }
-          },
-          {
-            "id": "stackit/qwen3.6-27b",
-            "name": "Qwen3.6 27B",
-            "reasoning": true,
-            "input": [
-              "text",
-              "image"
-            ],
-            "contextWindow": 262144,
-            "maxTokens": 16384,
-            "cost": {
-              "input": 0.45,
-              "output": 0.65,
-              "cacheRead": 0,
-              "cacheWrite": 0
-            },
-            "compat": {
-              "supportsUsageInStreaming": true,
+              "supportsReasoningEffort": false,
               "supportsTools": true,
               "maxTokensField": "max_tokens"
             }
@@ -578,11 +511,12 @@
             "cost": {
               "input": 0.45,
               "output": 0.65,
-              "cacheRead": 0,
+              "cacheRead": 0.45,
               "cacheWrite": 0
             },
             "compat": {
               "supportsUsageInStreaming": true,
+              "supportsReasoningEffort": false,
               "supportsTools": true,
               "maxTokensField": "max_tokens"
             }

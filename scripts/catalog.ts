@@ -7,10 +7,11 @@
 // A key with only the models:read scope is enough and is what CI holds.
 //
 // `--snapshot <path>` reads konduit's own catalogdata snapshot instead of
-// calling the live API — for a maintainer refreshing the list without a key
+// calling the live API — for a maintainer rewriting the list without a key
 // at hand. It carries no price authentication because it is not the live
-// catalog: it is konduit's source data, read from a checkout of the konduit
-// repository (services/control-api/internal/catalogdata/snapshots/*.json).
+// catalog: it is konduit's bootstrap data, read from a checkout of the konduit
+// repository (services/control-api/internal/catalogdata/snapshots/*.json), and
+// it stays at v35 while the live catalog moves on. README, "Models and prices".
 // `--check` refuses to combine with it, because "matches the snapshot" is not
 // the claim CI needs — CI needs "matches what konduit currently serves".
 import { readFileSync, writeFileSync } from "node:fs";

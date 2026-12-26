@@ -19,7 +19,14 @@ function item(overrides: Partial<KonduitModel> = {}): KonduitModel {
 describe("mapModel", () => {
   it("turns micro-EUR per million into EUR per million, both directions", () => {
     const model = mapModel(item());
-    expect(model.cost).toEqual({ input: 0.1, output: 0.3, cacheRead: 0, cacheWrite: 0 });
+    expect(model.cost).toEqual({ input: 0.1, output: 0.3, cacheRead: 0.1, cacheWrite: 0 });
+  });
+
+  it("prices a cached prompt token at konduit's cache price, and as input where there is none", () => {
+    const pricing = { currency: "EUR", unit: "micro_eur_per_million_tokens", input: 200000, output: 600000 };
+    expect(mapModel(item({ pricing: { ...pricing, cache_read: 20000 } })).cost.cacheRead).toBe(0.02);
+    expect(mapModel(item({ pricing: { ...pricing, cache_read: 0 } })).cost.cacheRead).toBe(0);
+    expect(mapModel(item({ pricing })).cost.cacheRead).toBe(0.2);
   });
 
   it("prices output like input when konduit reports no output price", () => {
@@ -43,6 +50,11 @@ describe("mapModel", () => {
   it("says a model reasons when konduit says it does, rather than guessing", () => {
     expect(mapModel(item({ reasoning: true })).reasoning).toBe(true);
     expect(mapModel(item({ reasoning: false })).reasoning).toBe(false);
+  });
+
+  it("switches OpenClaw's reasoning_effort off, for a model that reasons too", () => {
+    expect(mapModel(item({ reasoning: true })).compat.supportsReasoningEffort).toBe(false);
+    expect(mapModel(item({ reasoning: false })).compat.supportsReasoningEffort).toBe(false);
   });
 
   it("falls back to a fixed output cap when konduit reports none", () => {

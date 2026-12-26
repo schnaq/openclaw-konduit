@@ -145,8 +145,8 @@ export function listKonduitModelIds(): string[] {
  * publishes for a model served in one precision and the spelling a user copies
  * from somewhere else. Anything further from the truth gets the list instead.
  */
-export function suggestKonduitModelId(modelId: string): string | undefined {
+export function suggestKonduitModelId(modelId: string, ids = listKonduitModelIds()): string | undefined {
   const wanted = modelId.trim().toLowerCase();
   if (!wanted || wanted.includes(":")) return;
-  return listKonduitModelIds().find((id) => id.toLowerCase().split(":")[0] === wanted);
+  return ids.find((id) => id.toLowerCase().split(":")[0] === wanted);
 }

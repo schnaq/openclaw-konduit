@@ -46,7 +46,7 @@ describe("resolveKonduitLiveModel", () => {
       id: "scaleway/brand-new-11b",
       contextWindow: 64000,
       maxTokens: 8192,
-      cost: { input: 0.2, output: 0.4, cacheRead: 0, cacheWrite: 0 },
+      cost: { input: 0.2, output: 0.4, cacheRead: 0.2, cacheWrite: 0 },
     });
   });
 
